@@ -45,7 +45,10 @@ fn schedule_at_the_largest_delay_is_exact_and_its_boundaries_hold() {
     // The dates are the plain sums of the fixed inputs, not a wrapped or truncated value.
     assert_eq!(queued.queued_at, FIXED_NOW);
     assert_eq!(queued.eta, FIXED_NOW + MAX_TIMELOCK_DELAY);
-    assert_eq!(queued.expires_at, FIXED_NOW + MAX_TIMELOCK_DELAY + GRACE_PERIOD);
+    assert_eq!(
+        queued.expires_at,
+        FIXED_NOW + MAX_TIMELOCK_DELAY + GRACE_PERIOD
+    );
     assert!(queued.eta > queued.queued_at && queued.expires_at > queued.eta);
 
     // One second before the eta nothing may run, whatever the delay was.
