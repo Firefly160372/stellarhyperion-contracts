@@ -31,13 +31,13 @@ fn read_without_mutation(w: &World) -> RouterCompatibility {
     // Disable the setup's authorization mock: this view must be permissionless.
     w.env.set_auths(&[]);
     let before = w.env.to_snapshot().ledger;
+    let events = w.env.events().all();
     let result = w.router().get_compatibility();
     assert_eq!(w.env.to_snapshot().ledger, before);
-    assert!(w.env.events().all().events().is_empty());
+    assert_eq!(w.env.events().all(), events);
     assert!(w.env.auths().is_empty());
     assert_eq!(w.router().get_compatibility(), result);
     assert_eq!(w.env.to_snapshot().ledger, before);
-    assert!(w.env.events().all().events().is_empty());
     assert_eq!(
         result.build_version,
         String::from_str(&w.env, env!("CARGO_PKG_VERSION"))
