@@ -9,14 +9,14 @@ USDC has 7 decimals on Stellar and 6 decimals on the CCTP destination. `1 USDC` 
 
 ## Who owns each transition
 
-| Transition                                                       | Owner                                                              |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Planning input: round down to an amount that survives the decimal change | SDK, using `floor_to_representable`                              |
-| Router fee split and decimal flooring, with the retained remainder | Router, `hyperion_core::amount::compute_quote_breakdown`          |
-| Exact decimal conversion (refuses inexact amounts)               | Router, `convert_decimals_exact` (`AmountNotRepresentable`)       |
-| Burn of the debited amount and the `fee_budget` ceiling          | CCTP adapter (`BurnAccounted`: `source_debit`, `burned`, `retained`) |
-| Destination fee deduction (`fee_executed`)                       | Circle, reported in the attested message                           |
-| Mint of `burned - fee_executed`                                  | Circle's transmitter on the destination (`MintAccounted` inbound)  |
+| Transition | Owner |
+| --- | --- |
+| Planning input: round down to an amount that survives the decimal change | SDK, using `floor_to_representable` |
+| Router fee split and decimal flooring, with the retained remainder | Router, `hyperion_core::amount::compute_quote_breakdown` |
+| Exact decimal conversion (refuses inexact amounts) | Router, `convert_decimals_exact` (`AmountNotRepresentable`) |
+| Burn of the debited amount and the `fee_budget` ceiling | CCTP adapter (`BurnAccounted`: `source_debit`, `burned`, `retained`) |
+| Destination fee deduction (`fee_executed`) | Circle, reported in the attested message |
+| Mint of `burned - fee_executed` | Circle's transmitter on the destination (`MintAccounted` inbound) |
 
 ## Fixture 1: six-decimal exact amount
 
